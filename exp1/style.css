@@ -1,0 +1,116 @@
+:root {
+  --wood: #8d5524;
+  --shelf: #e0ac69;
+  --bg: #f4f6f8;
+  --accent: #2563eb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+body { background: var(--bg); padding: 1.5rem; }
+input[type="radio"] { display: none; }
+
+/* Grid Layout: Controls (Left) & Preview (Right) */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+@media (max-width: 700px) { .container { grid-template-columns: 1fr; } }
+
+h2, h3 { color: #1e293b; margin-bottom: 0.75rem; }
+.section { margin-bottom: 1rem; }
+.label-title { font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 0.35rem; }
+
+/* Form Pills */
+.pills { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.pills label {
+  padding: 0.4rem 0.75rem;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.pills label:hover { background: #e2e8f0; }
+
+/* Dynamic Pill Highlighting */
+#r1:checked ~ .container label[for="r1"], #r2:checked ~ .container label[for="r2"], #r3:checked ~ .container label[for="r3"],
+#s3:checked ~ .container label[for="s3"], #s4:checked ~ .container label[for="s4"], #s5:checked ~ .container label[for="s5"],
+#d-open:checked ~ .container label[for="d-open"], #d-closed:checked ~ .container label[for="d-closed"],
+#d-sliding:checked ~ .container label[for="d-sliding"], #d-liftup:checked ~ .container label[for="d-liftup"] {
+  background: #dbeafe;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 3D Viewport */
+.viewport {
+  background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+  border-radius: 8px;
+  height: 240px;
+  perspective: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #94a3b8;
+}
+.rack-row {
+  display: flex;
+  transform-style: preserve-3d;
+  transform: rotateX(-8deg) rotateY(-18deg);
+}
+.bay {
+  width: 75px;
+  height: 150px;
+  border: 3px solid var(--wood);
+  position: relative;
+  transform-style: preserve-3d;
+  background: rgba(141, 85, 36, 0.08);
+  margin-right: 3px;
+}
+
+/* Bay Quantities */
+.bay-2, .bay-3 { display: none; }
+#r2:checked ~ .container .bay-2 { display: block; }
+#r3:checked ~ .container .bay-2, #r3:checked ~ .container .bay-3 { display: block; }
+
+/* Shelf Construction */
+.shelf { position: absolute; width: 100%; height: 3px; background: var(--shelf); left: 0; }
+.s1 { top: 20%; } .s2 { top: 40%; } .s3 { top: 60%; } .s4 { top: 80%; } .s5 { display: none; }
+
+#s3:checked ~ .container .s1 { top: 33%; }
+#s3:checked ~ .container .s2 { top: 66%; }
+#s3:checked ~ .container .s3, #s3:checked ~ .container .s4, #s3:checked ~ .container .s5 { display: none; }
+
+#s5:checked ~ .container .s1 { top: 20%; }
+#s5:checked ~ .container .s2 { top: 40%; }
+#s5:checked ~ .container .s3 { top: 60%; }
+#s5:checked ~ .container .s4 { top: 80%; }
+#s5:checked ~ .container .s5 { display: block; top: 92%; }
+
+/* Door Styles */
+.door { display: none; position: absolute; }
+.closed-door { width: 100%; height: 100%; background: rgba(93, 64, 55, 0.85); border: 1px solid #3e2723; }
+.sliding-door { width: 60%; height: 100%; background: rgba(56, 189, 248, 0.4); border: 1px solid #0284c7; transform: translateZ(6px); }
+.liftup-door { width: 100%; height: 40px; background: rgba(245, 158, 11, 0.85); transform-origin: top; transform: rotateX(55deg); border: 1px solid #b45309; }
+
+#d-closed:checked ~ .container .closed-door { display: block; }
+#d-sliding:checked ~ .container .sliding-door { display: block; }
+#d-liftup:checked ~ .container .liftup-door { display: block; }
+
+/* Approval / Status Logic */
+.approval { margin-top: 1rem; border-top: 1px solid #e2e8f0; padding-top: 0.75rem; }
+.btn-action { display: inline-block; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.btn-yes { background: #16a34a; color: #fff; }
+.btn-no { background: #dc2626; color: #fff; }
+
+.status-msg { display: none; margin-top: 0.75rem; padding: 0.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+#act-yes:checked ~ .container .msg-yes { display: block; background: #dcfce7; color: #15803d; }
+#act-no:checked ~ .container .msg-no { display: block; background: #fee2e2; color: #b91c1c; }

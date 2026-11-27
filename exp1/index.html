@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bookshelf Configurator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hidden Controllers -->
+  <input type="radio" name="racks" id="r1" checked>
+  <input type="radio" name="racks" id="r2">
+  <input type="radio" name="racks" id="r3">
+
+  <input type="radio" name="shelves" id="s3">
+  <input type="radio" name="shelves" id="s4" checked>
+  <input type="radio" name="shelves" id="s5">
+
+  <input type="radio" name="doors" id="d-open" checked>
+  <input type="radio" name="doors" id="d-closed">
+  <input type="radio" name="doors" id="d-sliding">
+  <input type="radio" name="doors" id="d-liftup">
+
+  <input type="radio" name="approval" id="act-yes">
+  <input type="radio" name="approval" id="act-no">
+
+  <div class="container">
+    
+    <!-- LEFT: CONTROLS -->
+    <div class="controls-col">
+      <h2>Rack Controls</h2>
+      
+      <div class="section">
+        <div class="label-title">Number of Racks</div>
+        <div class="pills">
+          <label for="r1">1 Bay</label>
+          <label for="r2">2 Bays</label>
+          <label for="r3">3 Bays</label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="label-title">Shelves per Bay</div>
+        <div class="pills">
+          <label for="s3">3 Shelves</label>
+          <label for="s4">4 Shelves</label>
+          <label for="s5">5 Shelves</label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="label-title">Door Style</div>
+        <div class="pills">
+          <label for="d-open">Open</label>
+          <label for="d-closed">Closed</label>
+          <label for="d-sliding">Sliding</label>
+          <label for="d-liftup">Lift-up</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: LIVE PREVIEW & APPROVAL -->
+    <div class="preview-col">
+      <h3>Live 3D Preview</h3>
+      
+      <div class="viewport">
+        <div class="rack-row">
+          <!-- Bay 1 -->
+          <div class="bay bay-1">
+            <div class="shelf s1"></div><div class="shelf s2"></div><div class="shelf s3"></div><div class="shelf s4"></div><div class="shelf s5"></div>
+            <div class="door closed-door"></div><div class="door sliding-door"></div><div class="door liftup-door"></div>
+          </div>
+          <!-- Bay 2 -->
+          <div class="bay bay-2">
+            <div class="shelf s1"></div><div class="shelf s2"></div><div class="shelf s3"></div><div class="shelf s4"></div><div class="shelf s5"></div>
+            <div class="door closed-door"></div><div class="door sliding-door"></div><div class="door liftup-door"></div>
+          </div>
+          <!-- Bay 3 -->
+          <div class="bay bay-3">
+            <div class="shelf s1"></div><div class="shelf s2"></div><div class="shelf s3"></div><div class="shelf s4"></div><div class="shelf s5"></div>
+            <div class="door closed-door"></div><div class="door sliding-door"></div><div class="door liftup-door"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approval Flow -->
+      <div class="approval">
+        <div class="label-title">Satisfied with this rack design?</div>
+        <label for="act-yes" class="btn-action btn-yes">Yes (Save)</label>
+        <label for="act-no" class="btn-action btn-no">No (Change)</label>
+        
+        <div class="status-msg msg-yes">✓ Rack confirmed and registered into library layout!</div>
+        <div class="status-msg msg-no">✎ Please select the new rack, shelf, or door options on the left.</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

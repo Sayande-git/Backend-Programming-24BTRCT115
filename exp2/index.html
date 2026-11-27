@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architectural Studio — Cupboard Configurator</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="studio-wrapper">
+    <!-- Header -->
+    <header class="studio-header">
+      <div class="brand">
+        <span class="badge">EXP 02</span>
+        <h1>Cupboard & Shelf Studio</h1>
+      </div>
+      <div class="status-indicator">
+        <span class="pulse-dot"></span>
+        <span id="diskStatus">Connected to data.json</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      
+      <!-- Panel Left: Specifications -->
+      <aside class="panel config-panel">
+        <div class="panel-header">
+          <h3>Specifications & Customer</h3>
+          <p>Auto-generated identifiers, unbounded bays & JSON persistence</p>
+        </div>
+
+        <form id="configForm" novalidate>
+          
+          <!-- Customer ID (Auto-Generated & Editable for Lookup) -->
+          <div class="card-group">
+            <div class="slider-header">
+              <label class="field-label" for="customerId">Customer ID</label>
+              <button type="button" id="btnNewId" class="badge-btn"></button>
+            </div>
+            <div class="input-with-action">
+              <input type="text" id="customerId" placeholder="CUST-001" required>
+              <button type="button" id="btnSearch" class="btn-ghost">Fetch</button>
+            </div>
+            <span class="validation-msg" id="err-id">Customer ID is required.</span>
+
+            <label class="field-label" for="customerName" style="margin-top: 10px;">Customer Name</label>
+            <input type="text" id="customerName" placeholder="Client Name" required>
+            <span class="validation-msg" id="err-name">Customer Name is required.</span>
+          </div>
+
+          <!-- Cupboard Width Slider -->
+          <div class="card-group">
+            <div class="slider-header">
+              <label class="field-label" for="cupboardWidth">Bay Width</label>
+              <span class="val-tag" id="widthBadge">80 px</span>
+            </div>
+            <input type="range" id="cupboardWidth" min="60" max="150" value="80">
+            <div class="range-labels">
+              <span>60px</span>
+              <span>Suggested: 80–120px</span>
+              <span>150px</span>
+            </div>
+            <span class="validation-msg" id="err-width">Width must be between 60px and 150px.</span>
+          </div>
+
+          <!-- Infinite Bay & Shelf Numeric Inputs -->
+          <div class="grid-2">
+            <div class="card-group">
+              <label class="field-label" for="bayCount">Bay Quantity</label>
+              <div class="stepper-input">
+                <button type="button" class="btn-step" id="bayDec">−</button>
+                <input type="number" id="bayCount" min="1" value="3">
+                <button type="button" class="btn-step" id="bayInc">+</button>
+              </div>
+              <span class="validation-msg" id="err-bays">Enter at least 1 bay.</span>
+            </div>
+
+            <div class="card-group">
+              <label class="field-label" for="shelfCount">Shelves Per Bay</label>
+              <div class="stepper-input">
+                <button type="button" class="btn-step" id="shelfDec">−</button>
+                <input type="number" id="shelfCount" min="1" value="4">
+                <button type="button" class="btn-step" id="shelfInc">+</button>
+              </div>
+              <span class="validation-msg" id="err-shelves">Enter at least 1 shelf.</span>
+            </div>
+          </div>
+
+          <!-- Door Controls -->
+          <div class="card-group">
+            <label class="field-label">Door Motion & Type</label>
+            <div class="door-controls">
+              <button type="button" class="btn-chip" data-door="closed">Closed</button>
+              <button type="button" class="btn-chip active" data-door="open">Open</button>
+              <button type="button" class="btn-chip" data-door="sliding">Sliding</button>
+              <button type="button" class="btn-chip" data-door="liftup">Lift-Up</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSubmit">Commit & Save to data.json</button>
+        </form>
+      </aside>
+
+      <!-- Panel Right: 3D Visualization & JSON Records -->
+      <main class="panel display-panel">
+        <div class="panel-header">
+          <h3>3D Live Render</h3>
+          <span class="view-tag">Perspective 3D Projection</span>
+        </div>
+
+        <div class="viewport-stage">
+          <div class="stage-floor"></div>
+          <div class="rack-assembly" id="rackAssembly"></div>
+        </div>
+
+        <!-- Real-time JSON Log Stream -->
+        <div class="json-inspector">
+          <div class="inspector-header">
+            <h4>data.json Synchronized Feed</h4>
+            <span id="recordCount" class="counter">0 Records</span>
+          </div>
+          <pre id="jsonViewer">[]</pre>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

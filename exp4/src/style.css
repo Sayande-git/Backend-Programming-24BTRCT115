@@ -1,0 +1,11 @@
+.react-count-root { margin: 0 auto 22px; max-width: 1500px; padding: 0 28px; }
+.react-count-card { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 22px; border:1px solid #dbe4f0; border-radius:16px; background:linear-gradient(120deg,#f8fbff,#eef4ff); color:#17243b; box-shadow:0 8px 24px rgba(30,55,90,.06); }
+.react-count-eyebrow { display:block; margin-bottom:6px; color:#526a91; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.react-count-copy h2 { margin:0 0 5px; font-size:17px; font-weight:800; }
+.react-count-copy p { margin:0; color:#5d6b80; font-size:12px; line-height:1.5; }
+.react-count-value { min-width:132px; padding-left:22px; border-left:1px solid #d5dfed; text-align:center; }
+.react-count-value span,.react-count-value small { display:block; color:#66758c; font-size:10px; font-weight:700; }
+.react-count-value strong { display:block; color:#315fbd; font-size:30px; line-height:1.15; }
+.react-count-card.is-success { border-color:#b7e4cd; background:linear-gradient(120deg,#f5fff9,#eafaf1); }
+.react-count-card.is-success .react-count-value strong { color:#16834e; }
+@media(max-width:650px){.react-count-root{padding:0 14px}.react-count-card{align-items:flex-start;flex-direction:column}.react-count-value{width:100%;padding:12px 0 0;border-left:0;border-top:1px solid #d5dfed;text-align:left}}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>EXP4 – Cupboard Management Studio</title><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand-block"><span class="brand-badge">EXP 03</span><div><h1>Cupboard Management Studio</h1><p>Customer records, updates and field alterations</p></div></div><div class="status"><span id="statusDot"></span><span id="diskStatus">Connecting…</span></div></header>
+<section id="react-count-root" class="react-count-root" aria-live="polite"></section>
+<nav class="mode-nav"><button class="mode-btn active" data-mode="new">New Customer</button><button class="mode-btn" data-mode="update">Update</button><button class="mode-btn" data-mode="alter">Alter</button><button class="mode-btn" data-mode="delete">Delete</button></nav>
+<main class="layout">
+<section class="panel workspace-panel">
+<div class="section-heading"><div><h2 id="modeTitle">New Customer</h2><p id="modeDescription">Create a customer and save the record to EXP2 and EXP3.</p></div></div>
+<div id="modeNew" class="mode-content active">
+<div class="form-grid two"><div class="field"><label>Customer ID</label><input value="Auto-generated" disabled></div><div class="field"><label>Customer Name</label><input id="newCustomerName" placeholder="Enter customer name"></div><div class="field"><label>Mobile Number</label><input id="newMobile" placeholder="+91 9876543210"></div></div>
+<div class="subsection"><h3>Configuration</h3><div id="newControls"></div></div><button class="primary action" id="btnCreate">Add Customer</button>
+</div>
+<div id="modeUpdate" class="mode-content">
+<div class="field"><label>Select Customer</label><select id="updateCustomer"><option value="">Choose a customer</option></select></div>
+<div class="form-grid two"><div class="field"><label>Customer ID</label><input id="updateId" disabled></div><div class="field"><label>Customer Name</label><input id="updateName"></div><div class="field"><label>Mobile Number</label><input id="updateMobile"></div></div>
+<div class="subsection"><h3>Configuration</h3><div id="updateControls"></div></div><button class="primary action" id="btnUpdate">Save Changes</button>
+</div>
+<div id="modeAlter" class="mode-content">
+<div class="field"><label>Select Customer</label><select id="alterCustomer"><option value="">Choose a customer</option></select></div>
+<div class="info-box">Changes here are saved only to <b>altered_data.json</b> and <b>altered_schema.json</b>. The customer record is not duplicated.</div>
+<div class="form-grid two"><div class="field"><label>Field Name</label><input id="alterFieldName" placeholder="e.g. address, email"></div><div class="field"><label>Field Value</label><input id="alterFieldValue" placeholder="Enter value"></div></div>
+<div class="button-row"><button class="primary" id="btnAddField">Save Field</button><button class="danger outline" id="btnDeleteField">Delete Field</button></div>
+<div class="subsection"><h3>Current Alterations</h3><pre id="alterPreview" class="mini-json">{}</pre></div>
+</div>
+<div id="modeDelete" class="mode-content">
+<div class="field"><label>Select Customer</label><select id="deleteCustomer"><option value="">Choose a customer</option></select></div>
+<div class="danger-box">This removes the selected customer from both EXP2 and EXP3. Alteration records remain separate.</div><button class="danger action" id="btnDeleteCustomer">Delete Customer</button>
+</div>
+</section>
+<section class="panel display-panel">
+<div class="viewport-card">
+<div class="viewport-head"><div><h2>Live 3D View</h2><p>Changes to bays, shelves, width, door and material appear instantly.</p></div>
+<div class="camera-controls"><div class="camera-group"><span>Pitch <b id="lblRotX">-12°</b></span><button id="camRotXMinus">−</button><button id="camRotXPlus">+</button></div><div class="camera-group"><span>Yaw <b id="lblRotY">-24°</b></span><button id="camRotYMinus">−</button><button id="camRotYPlus">+</button></div></div></div>
+<div class="viewport-stage"><div class="stage-floor"></div><div class="rack-assembly" id="rackAssembly"></div></div>
+<div class="preview-readout"><span>Bays <b id="previewBaysLabel">3</b></span><span>Shelves <b id="previewShelvesLabel">4</b></span><span>Width <b id="previewWidthLabel">80px</b></span></div>
+</div>
+<div class="data-card"><div class="data-tabs"><button class="data-tab active" data-tab="exp3">EXP3 Data</button><button class="data-tab" data-tab="exp2">EXP2 Data</button><button class="data-tab" data-tab="altered">Alterations</button><button class="data-tab" data-tab="schema">Schema</button></div><pre id="jsonViewer" class="json-viewer">[]</pre></div>
+</section>
+</main></div><script src="script.js"></script>
+<script type="module" src="/src/main.jsx"></script>
+</body></html>

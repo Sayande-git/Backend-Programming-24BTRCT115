@@ -1,0 +1,8 @@
+{
+  "name": "exp3-cupboard-management",
+  "version": "3.0.0",
+  "description": "EXP3 cupboard customer management with separate New, Update, Alter and Delete workflows",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"cors": "^2.8.5", "express": "^4.19.2"}
+}

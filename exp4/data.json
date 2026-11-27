@@ -1,0 +1,77 @@
+[
+  {
+    "customerId": "CUST-001",
+    "customerName": "Sayan",
+    "previousArrangement": null,
+    "currentArrangement": {
+      "bays": 3,
+      "shelvesPerBay": 4,
+      "bayWidth": 80,
+      "doorStyle": "open",
+      "theme": "oak"
+    },
+    "mobileNumber": "",
+    "customFields": {}
+  },
+  {
+    "customerId": "CUST-004",
+    "customerName": "Swayam mahat",
+    "previousArrangement": null,
+    "currentArrangement": {
+      "bays": 9,
+      "shelvesPerBay": 7,
+      "bayWidth": 73,
+      "doorStyle": "liftup",
+      "theme": "glass"
+    },
+    "createdAt": "2026-10-06T10:29:08.512Z",
+    "mobileNumber": "88879865758",
+    "customFields": {},
+    "updatedAt": "2026-11-19T09:11:46.146Z"
+  },
+  {
+    "customerId": "CUST-006",
+    "customerName": "Sayan d",
+    "previousArrangement": null,
+    "currentArrangement": {
+      "bays": 4,
+      "shelvesPerBay": 4,
+      "bayWidth": 80,
+      "doorStyle": "sliding",
+      "theme": "glass"
+    },
+    "createdAt": "2026-10-07T06:54:33.000Z",
+    "mobileNumber": "",
+    "customFields": {}
+  },
+  {
+    "customerId": "CUST-007",
+    "customerName": "Mr Sarpanch Sahab",
+    "mobileNumber": "2339999999",
+    "currentArrangement": {
+      "bays": 7,
+      "shelvesPerBay": 5,
+      "bayWidth": 50,
+      "doorStyle": "sliding",
+      "theme": "walnut"
+    },
+    "customFields": {},
+    "createdAt": "2026-10-07T14:02:48.660Z",
+    "updatedAt": "2026-10-07T14:04:32.307Z"
+  },
+  {
+    "customerId": "CUST-008",
+    "customerName": "mss",
+    "previousArrangement": null,
+    "currentArrangement": {
+      "bays": 6,
+      "shelvesPerBay": 6,
+      "bayWidth": 80,
+      "doorStyle": "sliding",
+      "theme": "oak"
+    },
+    "mobileNumber": "8888888888",
+    "customFields": {},
+    "updatedAt": "2026-10-08T06:13:09.862Z"
+  }
+]

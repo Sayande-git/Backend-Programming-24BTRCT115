@@ -1,0 +1,13 @@
+{
+  "name": "exp2-cupboard-configurator",
+  "version": "1.0.0",
+  "description": "Lab Experiment 2 - Cupboard Configurator with Express and JSON File Persistence",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
